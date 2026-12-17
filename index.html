@@ -361,7 +361,55 @@
             <table class="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
                 <tr class="bg-slate-50 text-slate-600 uppercase font-bold text-[10px] tracking-wider border-b border-slate-200">
-                  <th class="py-3.5 px-4 text-center w-16">Peringkat</th>
+                  <th class="py-3.5 px-3 text-center w-12">No</th>
+                  <th class="py-3.5 px-4">NISN / NIS</th>
+                  <th class="py-3.5 px-4">Nama Siswa</th>
+                  <th class="py-3.5 px-2 text-center">Sem 1</th>
+                  <th class="py-3.5 px-2 text-center">Sem 2</th>
+                  <th class="py-3.5 px-2 text-center">Sem 3</th>
+                  <th class="py-3.5 px-2 text-center">Sem 4</th>
+                  <th class="py-3.5 px-2 text-center">Sem 5</th>
+                  <th class="py-3.5 px-2 text-center">Sem 6</th>
+                  <th class="py-3.5 px-3 text-center font-bold bg-brand-50 text-brand-700">Rata-Rata</th>
+                  <th class="py-3.5 px-3 text-center font-bold bg-amber-50 text-amber-700">Rank</th>
+                  <th class="py-3.5 px-3 text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="class-rekap-tbody" class="divide-y divide-slate-100 font-medium">
+                <!-- Dynamic class recap rows -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: SCHOOL-WIDE RANKING (Admin Only) -->
+      <div id="tab-content-ranking" class="hidden space-y-6">
+        <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b pb-4">
+            <div>
+              <h3 class="font-bold text-slate-800 text-lg">Perangkingan Angkatan</h3>
+              <p class="text-xs text-slate-500">Peringkat seluruh siswa berdasarkan akumulasi 6 semester atau per semester</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <label class="text-xs font-semibold text-slate-600">Periode:</label>
+              <select id="ranking-semester-filter" onchange="renderRankingTable()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-brand-500">
+                <option value="cumulative">Akumulasi 6 Semester</option>
+                <option value="1">Semester 1</option>
+                <option value="2">Semester 2</option>
+                <option value="3">Semester 3</option>
+                <option value="4">Semester 4</option>
+                <option value="5">Semester 5</option>
+                <option value="6">Semester 6</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-50 text-slate-600 uppercase font-bold text-[10px] tracking-wider border-b border-slate-200">
+                  <th class="py-3.5 px-4 text-center w-20">Peringkat</th>
                   <th class="py-3.5 px-4">Nama Siswa</th>
                   <th class="py-3.5 px-4">Kelas</th>
                   <th class="py-3.5 px-4">NISN / NIS</th>
@@ -450,7 +498,7 @@
     // KONFIGURASI AUTOMATIS API WEB APP GOOGLE APPS SCRIPT
     // Ganti URL di bawah ini dengan URL Web App Apps Script Anda:
     // =========================================================================
-    const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbyXup71i9y_yQiIFVBgdcXCxIJX1YYJeBhCjI6bFZz5BRPtqHta6RB67sXxX5VeI4fX/exec";
+    const DEFAULT_API_URL = "https://script.google.com/macros/s/YOUR_SCRIPT_ID_HERE/exec";
 
     let API_URL = localStorage.getItem('API_URL') || DEFAULT_API_URL;
     let currentUser = null; // { username, role, nisn, nama, kelas }
